@@ -1,14 +1,26 @@
 # Wer bin ich? – Das Alte Testament
 
-Ein interaktives Bibel-Ratespiel als einzelne HTML-Datei – ganz ohne Installation: Einfach `wer-bin-ich-altes-testament.html` im Browser öffnen und losspielen.
+Ein interaktives Bibel-Ratespiel – ganz ohne Installation: `wer-bin-ich-altes-testament.html` und `cards.js` herunterladen (oder das Repo klonen) und die HTML-Datei im Browser öffnen.
 
 ## Wer hat es erstellt?
 
-Entwickelt von **Olaf Lindenau** mithilfe von **Mistral Le Chat / Vibe** (KI-unterstützte Programmierung). Diese Version 2 des Spiels entstand im Dezember 2026.
+Entwickelt von **Olaf Lindenau** mithilfe von **Mistral Le Chat / Vibe** (KI-unterstützte Programmierung). Version 2 entstand im Dezember 2026; **Version 3** (Dezember 2026) ergänzt Raten mit Eingabefeld, Punkte, Statistik und Lernmodus.
 
 ## Worum geht es?
 
 Es ist ein **„Wer bin ich?"-Ratespiel über das Alte Testament**: Zu jeder Karte werden nach und nach Hinweise (Rätsel) eingeblendet – von vage bis eindeutig – und die Spielerin/der Spieler muss erraten, welche biblische Person oder welches biblische Thema gemeint ist. Die Rückseite jeder Karte löst das Rätsel auf.
+
+## Neu in Version 3
+
+- **Eingabefeld zum Raten:** Tipp eintippen und mit Enter oder dem „Raten"-Button prüfen. Groß-/Kleinschreibung und Umlaute sind egal („ae" statt „ä" funktioniert), kleine Tippfehler werden toleriert, Anfangsbuchstaben reichen.
+- **Punktesystem:** Ohne Zusatzhinweis 100 Punkte, jeder aufgedeckte Hinweis kostet 25 (also 100 / 75 / 50 / 25).
+- **Serie (Streak):** Richtige Antworten in Folge zählen hoch; „✗ Nicht gewusst" setzt sie zurück.
+- **Statistik:** Über „📊 Statistik" – Gesamtpunkte, Serien, richtig geratene Karten und die kniffligsten Karten. Fortschritt wird im Browser (localStorage) dauerhaft gespeichert; über „Zurücksetzen" löschbar.
+- **Lernmodus:** Karten, die oft falsch geraten wurden, kommen beim Mischen häufiger wieder; sicher gewusste seltener.
+- **Tastatursteuerung:** ←/→ blättern · Leertaste auflösen · 1–4 deckt die Hinweise einzeln auf · Enter raten · M mischen.
+- **Dark Mode:** Umschalter 🌙/☀️ oben rechts, Einstellung wird gemerkt.
+- **Kartendaten getrennt:** Alle Karten liegen in `cards.js` – neue Karten ergänzen, ohne den Spielcode anzufassen.
+- **Automatische Prüfung:** Eine GitHub-Action (`.github/workflows/validate-cards.yml`) prüft bei jedem Push das Kartenformat (`node scripts/validate-cards.js` – geht auch lokal).
 
 ### Spielinhalt
 
@@ -23,7 +35,7 @@ Das Spiel umfasst **116 Karten** in **6 Kategorien**:
 | Richter | 8 | Gideon, Simson, Debora, Jael |
 | Themen | 23 | Die 10 Plagen, Die Arche Noah, Der Tempel Salomos, Zion |
 
-### Aufbau einer Karte
+### Aufbau einer Karte (in `cards.js`)
 
 Jede Karte enthält:
 
@@ -36,16 +48,24 @@ Jede Karte enthält:
 
 ### Funktionsweise
 
+- **Raten statt nur Klicken:** Tipp eingeben → bei richtiger Lösung dreht sich die Karte automatisch um und zeigt die Punkte; bei Fehlversuch wackelt die Karte.
 - **Karten-Umdrehen (Flip-Effekt):** Vorderseite zeigt die Hinweise, Rückseite die Lösung.
-- **Level/Stufen:** Die Karten sind nach Schwierigkeit gestaffelt, mit Fortschrittsanzeige.
-- **Alles in einer Datei:** HTML, CSS (Schriftrollen-/Pergament-Design in warmen Erdfarben) und JavaScript stecken in einer einzigen Datei – keine externen Abhängigkeiten, funktioniert offline.
+- **Level/Stufen:** Die Karten sind nach Schwierigkeit gestaffelt, mit Fortschrittsanzeige und Filter.
+- **Offlinefähig:** HTML, CSS und JavaScript stecken in zwei lokalen Dateien – keine externen Abhängigkeiten.
+
+## Neue Karten ergänzen
+
+1. `cards.js` öffnen und einen neuen Eintrag in das `cards`-Array schreiben (Format siehe oben – 4 Hinweise, Kategorie, Stufe, Bibelstelle).
+2. Format prüfen: `node scripts/validate-cards.js` – oder einfach pushen, die GitHub-Action prüft automatisch.
+3. Fertig – das Spiel lädt die Karten beim nächsten Öffnen.
 
 ## Verwendung
 
-1. Datei herunterladen oder das Repo klonen:
+1. Repo klonen:
    ```bash
    gh repo clone olindenau/wer-bin-ich-altes-testament
    ```
+   (oder beide Dateien `wer-bin-ich-altes-testament.html` und `cards.js` herunterladen und in denselben Ordner legen)
 2. `wer-bin-ich-altes-testament.html` per Doppelklick im Browser öffnen (Chrome, Firefox, Edge …).
 3. Rätseln!
 
