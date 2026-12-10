@@ -4,6 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Wer bin ich? – Altes Testament</title>
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="description" content="Bibel-Ratespiel: Errate Personen und Themen des Alten Testaments aus vier Hinweisen." />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-512.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Wer bin ich?" />
 <style>
   :root {
     --bg1: #f6efe0;
@@ -355,11 +363,18 @@
 <footer>
   Für die Sonntagsschulklasse in der Kirche Jesu Christi der Heiligen der Letzten Tage.<br />
   Tastatur: ← zurück · → weiter · Leertaste auflösen · 1–4 Hinweise · Enter raten · M = mischen<br />
-  Version 3 · Erstellt von Olaf Lindenau mit Mistral Le Chat / Vibe
+  Version 3.1 (PWA) · Erstellt von Olaf Lindenau mit Mistral Le Chat / Vibe
 </footer>
 
 <script src="cards.js"></script>
 <script>
+/* Service Worker nur über HTTP(S) registrieren (nicht bei file://) */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
 const catLabel = { person: "Person", prophet: "Prophet(in)", koenig: "König(in)", richter: "Richter(in)", frau: "Frau", thema: "Thema" };
 const TOTAL = cards.length;
 

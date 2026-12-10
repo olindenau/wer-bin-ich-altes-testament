@@ -1,0 +1,32 @@
+{
+  "name": "Wer bin ich? – Altes Testament",
+  "short_name": "Wer bin ich?",
+  "description": "Bibel-Ratespiel: Errate Personen und Themen des Alten Testaments aus vier Hinweisen.",
+  "lang": "de",
+  "start_url": "./wer-bin-ich-altes-testament.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efe0",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -21,6 +21,17 @@ Es ist ein **„Wer bin ich?"-Ratespiel über das Alte Testament**: Zu jeder Kar
 - **Dark Mode:** Umschalter 🌙/☀️ oben rechts, Einstellung wird gemerkt.
 - **Kartendaten getrennt:** Alle Karten liegen in `cards.js` – neue Karten ergänzen, ohne den Spielcode anzufassen.
 - **Automatische Prüfung:** Eine GitHub-Action (`.github/workflows/validate-cards.yml`) prüft bei jedem Push das Kartenformat (`node scripts/validate-cards.js` – geht auch lokal).
+- **PWA (installierbar, offline):** Manifest, Service Worker (`sw.js`, Offline-Cache) und Icons sind enthalten. Installation auf dem Handy erfordert Auslieferung über HTTPS – z. B. über GitHub Pages (siehe unten). Per Doppelklick (`file://`) funktioniert das Spiel weiterhin normal, nur ohne „Zum Homescreen hinzufügen".
+
+## Als App auf dem Handy installieren (PWA)
+
+1. Das Spiel muss über **HTTPS** erreichbar sein, z. B. über GitHub Pages:
+   - Repo **öffentlich** stellen (Settings → General → Danger Zone → Change visibility) und dann Pages aktivieren: Settings → Pages → Source: „Deploy from a branch" → `main` / `/ (root)`. Die Adresse ist dann `https://olindenau.github.io/wer-bin-ich-altes-testament/wer-bin-ich-altes-testament.html`.
+   - Alternativ: GitHub Pro abschließen – dann geht Pages auch mit privatem Repo.
+2. Auf dem Handy die Seiten-URL in Chrome (Android) bzw. Safari (iPhone) öffnen.
+3. **Android (Chrome):** Menü ⋮ → „Zum Startbildschirm hinzufügen" / „App installieren".
+4. **iPhone (Safari):** Teilen-Symbol → „Zum Home-Bildschirm".
+5. Danach startet das Spiel wie eine App mit eigenem Icon – und läuft dank Service Worker auch offline.
 
 ### Spielinhalt
 
