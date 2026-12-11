@@ -86,4 +86,4 @@ Privates Projekt zur persönlichen Nutzung, z. B. für Bibelunterricht, Konfirma
 
 ## Deployment
 
-Die Seite wird bei jedem Push auf `main` automatisch über Cloudflare (Workers Builds, Worker `calm-moon-aced`) deployt – Konfiguration siehe `wrangler.jsonc`.
+Die Seite wird bei jedem Push auf `main` automatisch über Cloudflare (Workers Builds, Worker `wer-bin-ich-altes-testament`) deployt – Konfiguration siehe `wrangler.jsonc`.

@@ -1,7 +1,7 @@
 // Cloudflare-Konfiguration: statische Seite als Assets-only Worker.
 // Deploy: `npx wrangler deploy` (lokal oder über den Git-Build bei Cloudflare).
 {
-  "name": "calm-moon-aced",
+  "name": "wer-bin-ich-altes-testament",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
