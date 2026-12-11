@@ -103,6 +103,10 @@
     display: flex; flex-direction: column;
     box-shadow: 0 14px 30px rgba(60, 40, 10, 0.25);
   }
+  /* Vorderseite im Textfluss: Die Karte waechst mit dem Inhalt (wichtig mobil) */
+  .face.front {
+    position: relative; inset: auto;
+  }
   .face.front {
     background:
       radial-gradient(circle at 15% 15%, rgba(180,83,9,0.08), transparent 40%),
