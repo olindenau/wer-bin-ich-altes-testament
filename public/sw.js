@@ -1,5 +1,5 @@
 /* Service Worker: Offline-Cache für "Wer bin ich? – Altes Testament" */
-const CACHE_NAME = "wbi-altes-testament-v3";
+const CACHE_NAME = "wbi-altes-testament-v4";
 const ASSETS = [
   "./",
   "./wer-bin-ich-altes-testament.html",

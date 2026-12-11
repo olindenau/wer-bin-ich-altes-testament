@@ -2,7 +2,7 @@
 // Läuft lokal (node scripts/validate-cards.js) und in der GitHub-Action.
 const path = require("path");
 
-const cards = require(path.join(__dirname, "..", "cards.js"));
+const cards = require(path.join(__dirname, "..", "public", "cards.js"));
 
 const VALID_CATEGORIES = ["person", "frau", "prophet", "richter", "koenig", "thema"];
 const errors = [];

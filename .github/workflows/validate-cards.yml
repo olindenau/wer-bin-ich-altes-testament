@@ -3,11 +3,11 @@ name: Karten prüfen
 on:
   push:
     paths:
-      - "cards.js"
+      - "public/cards.js"
       - "scripts/validate-cards.js"
   pull_request:
     paths:
-      - "cards.js"
+      - "public/cards.js"
       - "scripts/validate-cards.js"
   workflow_dispatch:
 

@@ -1,6 +1,6 @@
 # Wer bin ich? – Das Alte Testament
 
-Ein interaktives Bibel-Ratespiel – ganz ohne Installation: `wer-bin-ich-altes-testament.html` und `cards.js` herunterladen (oder das Repo klonen) und die HTML-Datei im Browser öffnen.
+Ein interaktives Bibel-Ratespiel – ganz ohne Installation: Dateien aus `public/` herunterladen (oder das Repo klonen) und die HTML-Datei im Browser öffnen.
 
 ## Wer hat es erstellt?
 
@@ -19,14 +19,14 @@ Es ist ein **„Wer bin ich?"-Ratespiel über das Alte Testament**: Zu jeder Kar
 - **Lernmodus:** Karten, die oft falsch geraten wurden, kommen beim Mischen häufiger wieder; sicher gewusste seltener.
 - **Tastatursteuerung:** ←/→ blättern · Leertaste auflösen · 1–4 deckt die Hinweise einzeln auf · Enter raten · M mischen.
 - **Dark Mode:** Umschalter 🌙/☀️ oben rechts, Einstellung wird gemerkt.
-- **Kartendaten getrennt:** Alle Karten liegen in `cards.js` – neue Karten ergänzen, ohne den Spielcode anzufassen.
+- **Kartendaten getrennt:** Alle Karten liegen in `public/cards.js` – neue Karten ergänzen, ohne den Spielcode anzufassen.
 - **Automatische Prüfung:** Eine GitHub-Action (`.github/workflows/validate-cards.yml`) prüft bei jedem Push das Kartenformat (`node scripts/validate-cards.js` – geht auch lokal).
 - **PWA (installierbar, offline):** Manifest, Service Worker (`sw.js`, Offline-Cache) und Icons sind enthalten. Installation auf dem Handy erfordert Auslieferung über HTTPS – z. B. über GitHub Pages (siehe unten). Per Doppelklick (`file://`) funktioniert das Spiel weiterhin normal, nur ohne „Zum Homescreen hinzufügen".
 
 ## Als App auf dem Handy installieren (PWA)
 
 1. Das Spiel muss über **HTTPS** erreichbar sein, z. B. über GitHub Pages:
-   - Repo **öffentlich** stellen (Settings → General → Danger Zone → Change visibility) und dann Pages aktivieren: Settings → Pages → Source: „Deploy from a branch" → `main` / `/ (root)`. Die Adresse ist dann `https://olindenau.github.io/wer-bin-ich-altes-testament/wer-bin-ich-altes-testament.html`.
+   - Repo **öffentlich** stellen (Settings → General → Danger Zone → Change visibility) und dann Pages aktivieren: Settings → Pages → Source: „Deploy from a branch" → `main` / `/public`. Die Adresse ist dann `https://olindenau.github.io/wer-bin-ich-altes-testament/public/wer-bin-ich-altes-testament.html`.
    - Alternativ: GitHub Pro abschließen – dann geht Pages auch mit privatem Repo.
 2. Auf dem Handy die Seiten-URL in Chrome (Android) bzw. Safari (iPhone) öffnen.
 3. **Android (Chrome):** Menü ⋮ → „Zum Startbildschirm hinzufügen" / „App installieren".
@@ -66,7 +66,7 @@ Jede Karte enthält:
 
 ## Neue Karten ergänzen
 
-1. `cards.js` öffnen und einen neuen Eintrag in das `cards`-Array schreiben (Format siehe oben – 4 Hinweise, Kategorie, Stufe, Bibelstelle).
+1. `public/cards.js` öffnen und einen neuen Eintrag in das `cards`-Array schreiben (Format siehe oben – 4 Hinweise, Kategorie, Stufe, Bibelstelle).
 2. Format prüfen: `node scripts/validate-cards.js` – oder einfach pushen, die GitHub-Action prüft automatisch.
 3. Fertig – das Spiel lädt die Karten beim nächsten Öffnen.
 
@@ -76,7 +76,7 @@ Jede Karte enthält:
    ```bash
    gh repo clone olindenau/wer-bin-ich-altes-testament
    ```
-   (oder beide Dateien `wer-bin-ich-altes-testament.html` und `cards.js` herunterladen und in denselben Ordner legen)
+   (oder die Dateien aus dem Ordner `public/` herunterladen und in denselben Ordner legen)
 2. `wer-bin-ich-altes-testament.html` per Doppelklick im Browser öffnen (Chrome, Firefox, Edge …).
 3. Rätseln!
 
