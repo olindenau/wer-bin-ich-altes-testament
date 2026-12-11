@@ -183,12 +183,6 @@
     display: flex; align-items: center; justify-content: center;
   }
   ol.hints li.hidden { opacity: 0.25; filter: blur(5px); user-select: none; }
-  .flip-hint {
-    text-align: center; color: var(--muted);
-    font-size: 0.8rem; margin-top: 12px;
-    line-height: 1.4; overflow-wrap: anywhere;
-    padding: 0 6px;
-  }
   .back .name { font-size: 2.1rem; font-weight: 800; margin: 0; }
   .back .role { margin: 8px 0 18px; opacity: 0.85; font-size: 1rem; }
   .back .points {
@@ -283,7 +277,6 @@
     .card { min-height: 460px; }
     .face { padding: 20px; }
     .back .name { font-size: 1.6rem; }
-    .flip-hint { font-size: 0.72rem; }
   }
 </style>
 </head>
@@ -324,9 +317,8 @@
         <span class="lvl" id="lvl">Stufe 1</span>
       </div>
       <h2>Wer bin ich?</h2>
-      <div class="sub">Vier Hinweise, vom schweren zum leichten:</div>
+      <div class="sub">Vier Hinweise, vom schweren zum leichten. Karte antippen, 4x zeigt Lösung:</div>
       <ol class="hints" id="hints"></ol>
-      <div class="flip-hint">👆 Karte antippen, 4x zeigt Lösung</div>
     </div>
     <div class="face back">
       <h2 class="name" id="name">Name</h2>
