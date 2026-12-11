@@ -3,6 +3,7 @@
 // Production = Haupt-Worker; Staging = separates Environment mit eigenem Worker.
 {
   "name": "wer-bin-ich-altes-testament",
+  "account_id": "ef677b5bd2d69336d4c993233367c9e1",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
