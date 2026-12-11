@@ -83,3 +83,7 @@ Jede Karte enthält:
 ## Lizenz / Nutzung
 
 Privates Projekt zur persönlichen Nutzung, z. B. für Bibelunterricht, Konfirmandenarbeit, Hauskreise oder Familienspiele.
+
+## Deployment
+
+Die Seite wird bei jedem Push auf `main` automatisch über Cloudflare (Workers Builds, Worker `calm-moon-aced`) deployt – Konfiguration siehe `wrangler.jsonc`.
