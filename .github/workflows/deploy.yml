@@ -1,0 +1,46 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - staging
+      - main
+
+# Verhindert überlappende Deploys auf denselben Branch
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  staging:
+    name: Staging deployen
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Node 20: es gibt keine package.json (statisches Projekt);
+      # entspricht dem bestehenden validate-cards-Workflow.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wrangler deploy (staging)
+        run: npx wrangler deploy --env staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  production:
+    name: Production deployen (nach Freigabe)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      # Node 20: es gibt keine package.json (statisches Projekt);
+      # entspricht dem bestehenden validate-cards-Workflow.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wrangler deploy (production)
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -86,4 +86,35 @@ Privates Projekt zur persönlichen Nutzung, z. B. für Bibelunterricht, Konfirma
 
 ## Deployment
 
-Die Seite wird bei jedem Push auf `main` automatisch über Cloudflare (Workers Builds, Worker `wer-bin-ich-altes-testament`) deployt – Konfiguration siehe `wrangler.jsonc`.
+Das Deployment läuft über **GitHub Actions** (`.github/workflows/deploy.yml`) mit zwei Umgebungen:
+
+| Umgebung | Branch | Worker | URL | Freigabe |
+|---|---|---|---|---|
+| **Staging** | `staging` | `alten-testament-quiz-staging` | https://alten-testament-quiz-staging.olaflindenau.workers.dev | automatisch |
+| **Production** | `main` | `wer-bin-ich-altes-testament` | https://wer-bin-ich-altes-testament.olaflindenau.workers.dev | **manuell** (GitHub Environment „production", Required Reviewers) |
+
+### Ablauf für eine Änderung
+
+1. Änderungen auf den Branch `staging` pushen → Actions deployt automatisch auf Staging.
+2. Staging-URL testen – Checkliste dafür: [STAGING-CHECKLISTE.md](STAGING-CHECKLISTE.md).
+3. `staging` in `main` mergen (Pull Request oder lokal: `git checkout main && git merge staging && git push`).
+4. In GitHub: Reiter **Actions** → laufenden/namensten „Deploy"-Workflow öffnen → **Review deployments** → **production** anhaken → **Approve and deploy**.
+5. Production-URL kontrollieren.
+
+### Einmalige Einrichtung
+
+1. **Cloudflare API-Token erstellen:** dash.cloudflare.com → Profilbild → *My Profile* → *API Tokens* → *Create Token* → Vorlage **„Edit Cloudflare Workers"** → Account-Ressourcen auf den eigenen Account begrenzen → Token kopieren.
+2. **GitHub Secret anlegen:** Repo → *Settings* → *Secrets and variables* → *Actions* → *New repository secret* → Name: `CLOUDFLARE_API_TOKEN`, Wert: das Token.
+3. **GitHub Environment anlegen:** Repo → *Settings* → *Environments* → *New environment* → Name genau **`production`** → unter *Deployment protection rules* **Required reviewers** hinzufügen (eigenen Account) → speichern. Der `production`-Job im Workflow wartet dann vor jedem Deploy auf die Freigabe.
+4. **Staging-Branch anlegen** (falls noch nicht vorhanden):
+   ```bash
+   git branch staging
+   git push -u origin staging
+   ```
+   Der erste Staging-Deploy erzeugt den Staging-Worker `alten-testament-quiz-staging` automatisch in Cloudflare.
+5. **Cloudflare Workers Builds deaktivieren:** Das Repo war ursprünglich über *Workers Builds* (Cloudflare-seitiger Git-Build) verbunden – dieser würde jetzt **doppelt** deployen. In Cloudflare: *Workers & Pages* → `wer-bin-ich-altes-testament` → *Settings* → *Build* → Build-Verbindung pausieren bzw. trennen. Danach deployt ausschließlich GitHub Actions.
+
+### Hinweise
+
+- Das Projekt hat keine `package.json` (rein statische Seite) – der Workflow nutzt daher fix **Node 20** (wie der bestehende `validate-cards`-Workflow). Wird später eine `package.json` ergänzt, die Node-Version dort pflegen und im Workflow anpassen.
+- Wer manuell außerhalb der Pipeline deployen will: `npx wrangler deploy` (Production) bzw. `npx wrangler deploy --env staging` (Staging) aus dem Repo-Ordner – vorausgesetzt, man ist per `wrangler login` angemeldet.
