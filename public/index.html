@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wer bin ich? – Altes Testament</title>
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="description" content="Bibel-Ratespiel: Errate Personen und Themen des Alten Testaments aus vier Hinweisen." />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-512.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Wer bin ich?" />
+<style>
+  :root {
+    --bg1: #f6efe0;
+    --bg2: #ead9b8;
+    --card-front: #fffdf7;
+    --card-back: #1e3a5f;
+    --ink: #2b2117;
+    --accent: #b45309;
+    --accent2: #92400e;
+    --muted: #7c6f5d;
+    --line: #d9c9a5;
+  }
+  body.dark {
+    --bg1: #1c1917;
+    --bg2: #292524;
+    --card-front: #292524;
+    --card-back: #16304f;
+    --ink: #f3ecd9;
+    --accent: #f59e0b;
+    --accent2: #fbbf24;
+    --muted: #a8a29e;
+    --line: #44403c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+  }
+  header { text-align: center; margin-bottom: 8px; }
+  header h1 { margin: 0; font-size: 1.7rem; letter-spacing: 0.02em; }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+  .topbar {
+    display: flex; gap: 8px; justify-content: center; align-items: center;
+    flex-wrap: wrap; margin-top: 10px;
+  }
+  .chip {
+    background: var(--card-front); border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 0.85rem; font-weight: 700; color: var(--ink);
+  }
+  .chip small { font-weight: 600; color: var(--muted); }
+  .topbtn {
+    background: var(--card-front); border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 0.85rem; font-weight: 700; color: var(--ink); cursor: pointer;
+  }
+  .progress-wrap { width: min(560px, 92vw); margin: 14px auto 4px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 10px; border-radius: 6px;
+    background: rgba(0,0,0,0.12); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.3s ease;
+  }
+  .stage { perspective: 1400px; margin-top: 10px; }
+  .card {
+    width: min(560px, 92vw);
+    min-height: 420px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1);
+    cursor: pointer;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .card.shake { animation: shake 0.4s; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 14px 30px rgba(60, 40, 10, 0.25);
+  }
+  .face.front {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(180,83,9,0.08), transparent 40%),
+      var(--card-front);
+    border: 1px solid var(--line);
+  }
+  .face.back {
+    background: linear-gradient(155deg, var(--card-back), #16304f);
+    color: #f3ecd9;
+    transform: rotateY(180deg);
+    align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .badge {
+    align-self: flex-start;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 999px;
+    color: #fff; margin-bottom: 12px;
+  }
+  .k-person { background: #3b82f6; }
+  .k-prophet { background: #7c3aed; }
+  .k-koenig { background: #d97706; }
+  .k-richter { background: #15803d; }
+  .k-frau { background: #db2777; }
+  .k-thema { background: #475569; }
+  .badges { display: flex; gap: 8px; align-self: flex-start; margin-bottom: 12px; }
+  .badges .badge { margin-bottom: 0; }
+  .lvl {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 999px;
+    color: #fff; background: #1e3a5f;
+  }
+  .lvl-1 { background: #0d9488; }
+  .lvl-2 { background: #6366f1; }
+  .lvl-3 { background: #78716c; }
+  .lvl-back {
+    margin-top: 10px; font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .filter {
+    display: flex; gap: 8px; justify-content: center;
+    margin-top: 14px; flex-wrap: wrap;
+  }
+  .filter button {
+    padding: 7px 16px; border-radius: 999px;
+    background: var(--card-front); color: var(--muted);
+    border: 1.5px solid var(--line);
+    font-size: 0.85rem; font-weight: 600;
+    box-shadow: none;
+  }
+  .filter button.active {
+    background: #1e3a5f; color: #f3ecd9; border-color: #1e3a5f;
+  }
+  .front h2 { margin: 0 0 4px; font-size: 1.35rem; }
+  .front .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+  ol.hints { margin: 0; padding-left: 0; list-style: none; flex: 1; }
+  ol.hints li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 1.02rem; line-height: 1.45;
+  }
+  ol.hints li:last-child { border-bottom: none; }
+  ol.hints li .num {
+    flex: 0 0 26px; height: 26px; margin-top: 1px;
+    border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 0.8rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.hints li.hidden { opacity: 0.25; filter: blur(5px); user-select: none; }
+  .flip-hint {
+    text-align: center; color: var(--muted);
+    font-size: 0.8rem; margin-top: 12px;
+    line-height: 1.4; overflow-wrap: anywhere;
+    padding: 0 6px;
+  }
+  .back .name { font-size: 2.1rem; font-weight: 800; margin: 0; }
+  .back .role { margin: 8px 0 18px; opacity: 0.85; font-size: 1rem; }
+  .back .points {
+    margin: 0 0 14px; font-size: 1.05rem; font-weight: 800;
+    color: #fbbf24;
+  }
+  .back .scripture {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 1rem; font-style: italic;
+    max-width: 88%;
+  }
+  .back .scripture small { display: block; margin-top: 6px; font-style: normal; opacity: 0.75; }
+  .controls {
+    display: flex; gap: 12px; align-items: center; justify-content: center;
+    margin-top: 22px; flex-wrap: wrap;
+  }
+  button {
+    font-family: inherit; font-size: 0.95rem; font-weight: 600;
+    padding: 10px 20px; border-radius: 12px;
+    border: none; cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-nav {
+    background: #1e3a5f; color: #f3ecd9;
+    box-shadow: 0 4px 10px rgba(30,58,95,0.35);
+    min-width: 128px;
+  }
+  .btn-hint {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 4px 10px rgba(180,83,9,0.35);
+  }
+  .btn-hint:disabled { opacity: 0.4; cursor: default; }
+  .btn-shuffle {
+    background: var(--card-front); color: var(--accent2);
+    border: 2px solid var(--accent);
+  }
+  .btn-know { background: #15803d; color: #fff; }
+  .btn-know:disabled { opacity: 0.4; cursor: default; }
+  .btn-dontknow { background: #b91c1c; color: #fff; }
+  .btn-dontknow:disabled { opacity: 0.4; cursor: default; }
+  .guess-row {
+    display: flex; gap: 8px; justify-content: center;
+    margin-top: 12px; width: min(560px, 92vw);
+  }
+  .guess-row input {
+    flex: 1; min-width: 0;
+    font-family: inherit; font-size: 1rem;
+    padding: 10px 16px; border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--card-front); color: var(--ink);
+    outline: none;
+  }
+  .guess-row input:focus { border-color: var(--accent); }
+  .guess-row button {
+    background: #1e3a5f; color: #f3ecd9;
+    box-shadow: 0 4px 10px rgba(30,58,95,0.35);
+  }
+  .feedback {
+    min-height: 1.4em; margin-top: 8px; text-align: center;
+    font-size: 0.9rem; font-weight: 600;
+  }
+  .feedback.ok { color: #15803d; }
+  .feedback.bad { color: #b91c1c; }
+  .feedback.info { color: var(--muted); }
+  .stats-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .stats-overlay.open { display: flex; }
+  .stats-box {
+    background: var(--card-front); color: var(--ink);
+    border-radius: 16px; padding: 24px 28px;
+    width: min(420px, 92vw); max-height: 80vh; overflow: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .stats-box h3 { margin: 0 0 12px; }
+  .stats-box table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .stats-box td { padding: 5px 4px; border-bottom: 1px dashed var(--line); }
+  .stats-box td:last-child { text-align: right; font-weight: 700; }
+  .stats-box .row-actions { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
+  .btn-small { padding: 8px 14px; font-size: 0.85rem; }
+  footer {
+    margin-top: 26px; color: var(--muted);
+    font-size: 0.78rem; text-align: center; line-height: 1.6;
+    max-width: 560px;
+  }
+  @media (max-width: 480px) {
+    .card { min-height: 460px; }
+    .face { padding: 20px; }
+    .back .name { font-size: 1.6rem; }
+    .flip-hint { font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔖 Wer bin ich? – Das Alte Testament</h1>
+  <p>Sonntagsschule · Karteikarten zum Alten Testament · Rate den Namen, bevor du alle Hinweise brauchst!</p>
+</header>
+
+<div class="topbar">
+  <span class="chip">🏆 <small>Punkte:</small> <span id="score">0</span></span>
+  <span class="chip">🔥 <small>Serie:</small> <span id="streak">0</span></span>
+  <span class="chip">⭐ <small>Beste Serie:</small> <span id="bestStreak">0</span></span>
+  <button class="topbtn" id="statsBtn" title="Statistik anzeigen">📊 Statistik</button>
+  <button class="topbtn" id="darkBtn" title="Dunkles Design umschalten">🌙</button>
+</div>
+
+<div class="filter" id="filter">
+  <button data-lvl="all" class="active">Alle</button>
+  <button data-lvl="1">Stufe 1</button>
+  <button data-lvl="2">Stufe 2</button>
+  <button data-lvl="3">Stufe 3</button>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="counter">Karte 1 von 50</span>
+    <span id="hintCount">Hinweis 1 von 4</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="stage">
+  <div class="card" id="card" title="Klicken für den nächsten Hinweis">
+    <div class="face front">
+      <div class="badges">
+        <span class="badge" id="badge">Kategorie</span>
+        <span class="lvl" id="lvl">Stufe 1</span>
+      </div>
+      <h2>Wer bin ich?</h2>
+      <div class="sub">Vier Hinweise, vom schweren zum leichten:</div>
+      <ol class="hints" id="hints"></ol>
+      <div class="flip-hint">👆 Karte antippen für den nächsten Hinweis – nach dem letzten dreht sich die Karte um</div>
+    </div>
+    <div class="face back">
+      <h2 class="name" id="name">Name</h2>
+      <div class="role" id="role"></div>
+      <div class="points" id="points"></div>
+      <div class="lvl-back" id="lvlBack">Stufe 1</div>
+      <div class="scripture">
+        <span id="scripture"></span>
+        <small>Die Schriftstelle zum Nachlesen</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="guess-row">
+  <input type="text" id="guessInput" placeholder="Deinen Tipp eingeben …" autocomplete="off" />
+  <button id="guessBtn">Raten</button>
+</div>
+<div class="feedback info" id="feedback">Ratelos gestartet – viel Erfolg! 🍀</div>
+
+<div class="controls">
+  <button class="btn-nav" id="prevBtn">‹ Zurück</button>
+  <button class="btn-hint" id="hintBtn">Nächster Hinweis</button>
+  <button class="btn-shuffle" id="shuffleBtn">🔀 Neu mischen</button>
+  <button class="btn-nav" id="nextBtn">Weiter ›</button>
+  <button class="btn-know" id="knowBtn" disabled>✓ Gewusst</button>
+  <button class="btn-dontknow" id="dontKnowBtn" disabled>✗ Nicht gewusst</button>
+</div>
+
+<div class="stats-overlay" id="statsOverlay">
+  <div class="stats-box">
+    <h3>📊 Deine Statistik</h3>
+    <table id="statsTable"></table>
+    <div class="row-actions">
+      <button class="btn-small btn-shuffle" id="resetStatsBtn">🗑 Zurücksetzen</button>
+      <button class="btn-small btn-nav" id="closeStatsBtn">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Für die Sonntagsschulklasse in der Kirche Jesu Christi der Heiligen der Letzten Tage.<br />
+  Tastatur: ← zurück · → weiter · Leertaste = Hinweis/umdrehen · 1–4 Hinweise · Enter raten · M = mischen<br />
+  Version 3.2 (PWA) · Erstellt von Olaf Lindenau mit Mistral Le Chat / Vibe
+</footer>
+
+<script src="cards.js"></script>
+<script>
+/* Service Worker nur über HTTP(S) registrieren (nicht bei file://) */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+const catLabel = { person: "Person", prophet: "Prophet(in)", koenig: "König(in)", richter: "Richter(in)", frau: "Frau", thema: "Thema" };
+const TOTAL = cards.length;
+
+/* ---------- Speicher (localStorage) ---------- */
+const STORE_KEY = "wbi-altes-testament-v3";
+let store = {
+  score: 0, streak: 0, bestStreak: 0,
+  cardStats: {},        // name -> { known: 0, wrong: 0 }
+  dark: false,
+  learn: true           // Lernmodus: schwer ererratene Karten kommen öfter
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") store = Object.assign(store, saved);
+} catch (e) { /* defekter Speicher -> Standardwerte */ }
+if (!store.cardStats || typeof store.cardStats !== "object") store.cardStats = {};
+
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* z. B. Privatmodus */ }
+}
+function cardStat(name) {
+  if (!store.cardStats[name]) store.cardStats[name] = { known: 0, wrong: 0 };
+  return store.cardStats[name];
+}
+
+/* ---------- DOM ---------- */
+const card = document.getElementById("card");
+const badge = document.getElementById("badge");
+const lvlEl = document.getElementById("lvl");
+const lvlBackEl = document.getElementById("lvlBack");
+const hintsEl = document.getElementById("hints");
+const nameEl = document.getElementById("name");
+const roleEl = document.getElementById("role");
+const pointsEl = document.getElementById("points");
+const scriptureEl = document.getElementById("scripture");
+const filterEl = document.getElementById("filter");
+const counterEl = document.getElementById("counter");
+const hintCountEl = document.getElementById("hintCount");
+const progressFill = document.getElementById("progressFill");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const hintBtn = document.getElementById("hintBtn");
+const shuffleBtn = document.getElementById("shuffleBtn");
+const knowBtn = document.getElementById("knowBtn");
+const dontKnowBtn = document.getElementById("dontKnowBtn");
+const guessInput = document.getElementById("guessInput");
+const guessBtn = document.getElementById("guessBtn");
+const feedbackEl = document.getElementById("feedback");
+const scoreEl = document.getElementById("score");
+const streakEl = document.getElementById("streak");
+const bestStreakEl = document.getElementById("bestStreak");
+const darkBtn = document.getElementById("darkBtn");
+const statsBtn = document.getElementById("statsBtn");
+const statsOverlay = document.getElementById("statsOverlay");
+const statsTable = document.getElementById("statsTable");
+const closeStatsBtn = document.getElementById("closeStatsBtn");
+const resetStatsBtn = document.getElementById("resetStatsBtn");
+
+/* ---------- Spielzustand ---------- */
+let activeLevel = "all";
+let order = [];
+let pos = 0;
+let revealed = 1;
+let flipped = false;
+let solved = false;          // Karte in dieser Runde schon gelöst?
+let wasWrongThisRound = false; // schon falsch geraten? (zählt nur 1x)
+
+/* ---------- Helfer ---------- */
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function norm(s) {
+  return s.toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  if (!m || !n) return Math.max(m, n);
+  let prev = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+function isCorrectGuess(guess, name) {
+  const g = norm(guess), t = norm(name);
+  if (!g || g.length < 2) return false;
+  if (g === t) return true;
+  // „Mose" -> „Mose"; „Josef" -> „Josef von Aegypten"
+  if (t.startsWith(g) || (t.includes(g) && g.length >= 4)) return true;
+  // kleine Tippfehler erlauben
+  return g.length >= 4 && levenshtein(g, t) <= 2;
+}
+
+/* ---------- Reihenfolge (mit Lernmodus) ---------- */
+function cardWeight(c) {
+  if (!store.learn) return 1;
+  const st = store.cardStats[c.n] || { known: 0, wrong: 0 };
+  let w = 1;
+  if (st.wrong > st.known) w += 2;          // öfter falsch als richtig
+  w += Math.min(st.wrong, 3);               // jede Falsch-Antwort erhöht die Chance
+  if (st.known > 0 && st.wrong === 0) w = 0.5; // sichere Karten seltener
+  return w;
+}
+
+function buildOrder() {
+  const idx = cards
+    .map((c, i) => (activeLevel === "all" || c.lvl === activeLevel ? i : -1))
+    .filter((i) => i !== -1);
+  // gewichtete Zufallsreihenfolge
+  return idx
+    .map((i) => ({ i, key: Math.random() / cardWeight(cards[i]) }))
+    .sort((a, b) => a.key - b.key)
+    .map((x) => x.i);
+}
+
+/* ---------- UI-Aktionen ---------- */
+function setFilter(lvl) {
+  activeLevel = lvl;
+  filterEl.querySelectorAll("button").forEach((b) =>
+    b.classList.toggle("active", String(b.dataset.lvl) === String(lvl))
+  );
+  order = buildOrder();
+  pos = 0;
+  revealed = 1;
+  flipped = false;
+  solved = false;
+  wasWrongThisRound = false;
+  render();
+  setFeedback("Neuer Stapel – viel Erfolg! 🍀", "info");
+}
+
+function setFeedback(text, cls) {
+  feedbackEl.textContent = text;
+  feedbackEl.className = "feedback " + (cls || "info");
+}
+
+function render() {
+  const c = cards[order[pos]];
+  badge.textContent = catLabel[c.k];
+  badge.className = "badge k-" + c.k;
+  lvlEl.textContent = "Stufe " + c.lvl;
+  lvlEl.className = "lvl lvl-" + c.lvl;
+  lvlBackEl.textContent = "Stufe " + c.lvl;
+  hintsEl.innerHTML = c.h.map((t, i) =>
+    '<li class="' + (i < revealed ? "" : "hidden") + '"><span class="num">' + (i + 1) + '</span><span>' + t + '</span></li>'
+  ).join("");
+  nameEl.textContent = c.n;
+  roleEl.textContent = catLabel[c.k] + " · " + c.r;
+  scriptureEl.textContent = c.s;
+  const n = order.length;
+  counterEl.textContent = "Karte " + (pos + 1) + " von " + n +
+    (activeLevel === "all" ? "" : " · Stufe " + activeLevel);
+  hintCountEl.textContent = "Hinweis " + revealed + " von 4";
+  progressFill.style.width = ((pos + 1) / n * 100) + "%";
+  hintBtn.disabled = revealed >= 4;
+  knowBtn.disabled = !flipped;
+  dontKnowBtn.disabled = !flipped;
+  scoreEl.textContent = store.score;
+  streakEl.textContent = store.streak;
+  bestStreakEl.textContent = store.bestStreak;
+  card.classList.toggle("flipped", flipped);
+}
+
+function next() {
+  if (flipped) { flip(); return; }
+  pos = (pos + 1) % order.length;
+  revealed = 1;
+  flipped = false;
+  solved = false;
+  wasWrongThisRound = false;
+  render();
+  setFeedback("Ratelos gestartet – viel Erfolg! 🍀", "info");
+}
+
+function prev() {
+  if (flipped) { flip(); return; }
+  pos = (pos - 1 + order.length) % order.length;
+  revealed = 1;
+  flipped = false;
+  solved = false;
+  wasWrongThisRound = false;
+  render();
+  setFeedback("Ratelos gestartet – viel Erfolg! 🍀", "info");
+}
+
+function revealHint() {
+  if (revealed < 4) { revealed++; render(); }
+}
+
+function cardClick() {
+  // Karte antippen: nächster Hinweis – nach dem letzten Hinweis dreht die Karte um
+  if (flipped) { flip(); return; }
+  if (revealed < 4) {
+    revealHint();
+    setFeedback("Hinweis " + revealed + " von 4 aufgedeckt.", "info");
+  } else {
+    solveSelf();
+  }
+}
+
+function flip() {
+  flipped = !flipped;
+  render();
+}
+
+function solveSelf() {
+  // Selbst aufgelöst (Karte angeklickt) – ohne Punkte
+  flipped = true;
+  pointsEl.textContent = "";
+  if (!solved) cardStat(cards[order[pos]].n).known += 0; // neutral: weder noch
+  render();
+}
+
+function submitGuess() {
+  if (flipped) return;
+  const guess = guessInput.value.trim();
+  if (!guess) return;
+  const c = cards[order[pos]];
+  if (isCorrectGuess(guess, c.n)) {
+    const pts = 100 - 25 * (revealed - 1); // 100 / 75 / 50 / 25 je nach Hinweisen
+    solved = true;
+    flipped = true;
+    store.score += pts;
+    store.streak++;
+    if (store.streak > store.bestStreak) store.bestStreak = store.streak;
+    cardStat(c.n).known++;
+    pointsEl.textContent = "+" + pts + " Punkte" + (revealed === 1 ? " – perfekt! 🎯" : "");
+    setFeedback("✅ Richtig! " + c.n + " – +" + pts + " Punkte", "ok");
+    guessInput.value = "";
+    saveStore();
+    render();
+  } else {
+    if (!wasWrongThisRound) { cardStat(c.n).wrong++; wasWrongThisRound = true; saveStore(); }
+    card.classList.remove("shake");
+    void card.offsetWidth; // Animation neu starten
+    card.classList.add("shake");
+    setFeedback("❌ Noch nicht richtig – probiere es nochmal oder nimm einen Hinweis.", "bad");
+    guessInput.select();
+  }
+}
+
+function markKnown() {
+  // Nach dem Auflösen: „Ich wusste es" – kleine Belohnung
+  const c = cards[order[pos]];
+  solved = true;
+  store.streak++;
+  if (store.streak > store.bestStreak) store.bestStreak = store.streak;
+  cardStat(c.n).known++;
+  setFeedback("✓ Gewusst gezählt: " + c.n + " – weiter zur nächsten Karte!", "ok");
+  saveStore();
+  knowBtn.disabled = true;
+  dontKnowBtn.disabled = true;
+}
+
+function markDontKnow() {
+  const c = cards[order[pos]];
+  store.streak = 0;
+  cardStat(c.n).wrong++;
+  saveStore();
+  render();
+  setFeedback("✗ Okay – " + c.n + " kommt im Lernmodus bald wieder.", "info");
+  knowBtn.disabled = true;
+  dontKnowBtn.disabled = true;
+}
+
+function shuffle() {
+  order = buildOrder();
+  pos = 0;
+  revealed = 1;
+  flipped = false;
+  solved = false;
+  wasWrongThisRound = false;
+  render();
+  setFeedback("Neu gemischt 🔀", "info");
+}
+
+/* ---------- Statistik-Overlay ---------- */
+function openStats() {
+  const stats = Object.entries(store.cardStats)
+    .filter(([, s]) => s.known > 0 || s.wrong > 0)
+    .sort((a, b) => b[1].wrong - a[1].wrong || a[0].localeCompare(b[0], "de"));
+  const known = stats.reduce((sum, [, s]) => sum + s.known, 0);
+  const wrong = stats.reduce((sum, [, s]) => sum + s.wrong, 0);
+  let html =
+    "<tr><td>Gesamtpunkte</td><td>" + store.score + "</td></tr>" +
+    "<tr><td>Aktuelle Serie</td><td>" + store.streak + "</td></tr>" +
+    "<tr><td>Beste Serie</td><td>" + store.bestStreak + "</td></tr>" +
+    "<tr><td>Karten richtig geraten</td><td>" + known + "</td></tr>" +
+    "<tr><td>Fehlversuche (Karten)</td><td>" + wrong + "</td></tr>" +
+    "<tr><td>Lernmodus</td><td>" + (store.learn ? "an" : "aus") + "</td></tr>";
+  if (stats.length) {
+    html += '<tr><td colspan="2" style="padding-top:12px"><strong>Kniffligste Karten</strong></td></tr>';
+    for (const [name, s] of stats.slice(0, 8)) {
+      html += "<tr><td>" + name + "</td><td>" + s.known + " ✓ / " + s.wrong + " ✗</td></tr>";
+    }
+  }
+  statsTable.innerHTML = html;
+  statsOverlay.classList.add("open");
+}
+
+/* ---------- Events ---------- */
+card.addEventListener("click", cardClick);
+nextBtn.addEventListener("click", next);
+prevBtn.addEventListener("click", prev);
+hintBtn.addEventListener("click", revealHint);
+shuffleBtn.addEventListener("click", shuffle);
+guessBtn.addEventListener("click", submitGuess);
+knowBtn.addEventListener("click", markKnown);
+dontKnowBtn.addEventListener("click", markDontKnow);
+guessInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); submitGuess(); }
+});
+darkBtn.addEventListener("click", () => {
+  store.dark = !store.dark;
+  document.body.classList.toggle("dark", store.dark);
+  darkBtn.textContent = store.dark ? "☀️" : "🌙";
+  saveStore();
+});
+statsBtn.addEventListener("click", openStats);
+closeStatsBtn.addEventListener("click", () => statsOverlay.classList.remove("open"));
+statsOverlay.addEventListener("click", (e) => {
+  if (e.target === statsOverlay) statsOverlay.classList.remove("open");
+});
+resetStatsBtn.addEventListener("click", () => {
+  store.score = 0; store.streak = 0; store.bestStreak = 0; store.cardStats = {};
+  saveStore();
+  render();
+  openStats();
+});
+
+filterEl.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lvl]");
+  if (btn) setFilter(btn.dataset.lvl === "all" ? "all" : Number(btn.dataset.lvl));
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target === guessInput) return;
+  if (e.code === "ArrowRight") next();
+  else if (e.code === "ArrowLeft") prev();
+  else if (e.code === "Space") { e.preventDefault(); cardClick(); }
+  else if (["1", "2", "3", "4"].includes(e.key)) {
+    const n = Number(e.key);
+    if (n > revealed) revealHint();
+  }
+  else if (e.key === "m" || e.key === "M") shuffle();
+  else if (e.key === "Escape") statsOverlay.classList.remove("open");
+});
+
+/* ---------- Init ---------- */
+(function init() {
+  document.body.classList.toggle("dark", store.dark);
+  darkBtn.textContent = store.dark ? "☀️" : "🌙";
+  const counts = { all: cards.length, 1: 0, 2: 0, 3: 0 };
+  cards.forEach((c) => { counts[c.lvl]++; });
+  filterEl.querySelectorAll("button").forEach((b) => {
+    const lvl = b.dataset.lvl;
+    const label = lvl === "all" ? "Alle" : "Stufe " + lvl;
+    b.textContent = label + " (" + counts[lvl] + ")";
+  });
+  order = buildOrder();
+  render();
+})();
+</script>
+</body>
+</html>
